@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karting Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="main-container" style="display:none;">
+        <div class="header">
+            <div class="title-section">
+                <h1>KARTING</h1>
+                <h2>RACING CLUB</h2>
+            </div>
+            <div class="search-section">
+                <i class="fas fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search race name...">
+            </div>
+            <div class="user-section">
+                <i class="fas fa-user user-icon"></i>
+                <span id="player-name">Player Name</span>
+            </div>
+            <div class="close-section">
+                <i id="close-btn" class="fas fa-xmark close-icon"></i>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <h3>KATEGORIE</h3>
+                <div class="tabs">
+                    <button id="racing-tab-btn" class="tab-btn active"><i class="fas fa-flag-checkered"></i> Racing Lobby</button>
+                    <button id="account-tab-btn" class="tab-btn"><i class="fas fa-gear"></i> Account</button>
+                </div>
+                <div id="new-race-btn" class="dashed-btn">
+                    <i class="fas fa-plus"></i> <span id="create-btn-text">CREATE NEW RACE</span>
+                </div>
+                <div class="sidebar-footer">
+                    <span>Active Races:</span> <span id="race-count">0</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div id="racing-content">
+                    <div id="lobby-grid" class="card-grid">
+                        <p id="no-races-msg" class="grid-message">No active races. Create one now!</p>
+                    </div>
+                </div>
+
+                <div id="account-content" style="display:none;">
+                    <div class="card account-card">
+                        <div class="card-title">Setup your name and account details</div>
+                        <div class="form-group">
+                            <label for="account-name">Racing Name:</label>
+                            <input type="text" id="account-name-input" placeholder="Enter your desired name...">
+                        </div>
+                        <button id="save-account-btn" class="card-action-btn">Save Name</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="create-race-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <i class="fas fa-xmark close-modal" id="close-create-modal"></i>
+            <h3>Create Race Lobby</h3>
+            <div class="form-group">
+                <label>Lobby Name:</label>
+                <input type="text" id="lobby-name-input" placeholder="Enter lobby name...">
+            </div>
+            <div class="form-group">
+                <label>Total Laps:</label>
+                <input type="number" id="laps-input" value="3" min="1" max="10">
+            </div>
+            <div class="form-group">
+                <label>Max Players:</label>
+                <input type="number" id="max-players-input" value="12" min="1" max="12">
+            </div>
+            <button id="confirm-create-btn" class="card-action-btn">Create</button>
+        </div>
+    </div>
+
+    <div id="invite-player-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <i class="fas fa-xmark close-modal" id="close-invite-modal"></i>
+            <h3>Invite Player</h3>
+            <div class="form-group">
+                <label>Enter FiveM ID:</label>
+                <input type="number" id="invite-id-input" placeholder="Enter FiveM ID...">
+            </div>
+            <button id="confirm-invite-btn" class="card-action-btn">Invite</button>
+        </div>
+    </div>
+    
+    <div id="scoreboard-container" style="display:none;">
+        <div class="scoreboard-content">
+            <div class="laps-counter">
+                <i class="fas fa-flag-checkered"></i> Laps: <span id="sb-current-lap">0</span>/<span id="sb-total-laps">0</span>
+            </div>
+            <div id="sb-top5-grid" class="sb-grid">
+                 </div>
+            <div id="sb-current-player" class="sb-current-player-row">
+                 </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

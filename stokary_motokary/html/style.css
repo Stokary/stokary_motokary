@@ -1,0 +1,404 @@
+:root {
+    --bg-color: #0d0d0d;
+    --card-bg: #141414;
+    --card-border: #2c2c2c;
+    --primary-text: #ffffff;
+    --secondary-text: #a0a0a0;
+    --button-bg: #2c2c2c;
+    --highlight-color: #31d7f7; /* Example opposite/highlight color */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --grid-gap: 20px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    color: var(--primary-text);
+    font-family: var(--font-family);
+    overflow: hidden;
+}
+
+/* Main Container and Grid Background */
+#main-container {
+    width: 90vw;
+    height: 90vh;
+    margin: 5vh auto;
+    background-color: var(--bg-color);
+    border: 2px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-image: linear-gradient(0deg, var(--bg-color) 0%, #1a1a1a 100%), 
+                      radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.5) 100%),
+                      url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+');
+    background-size: auto, auto, 50px 50px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center, center, center;
+}
+
+/* Header */
+.header {
+    height: 10vh;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--card-border);
+    flex-shrink: 0;
+}
+
+.title-section h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.title-section h2 {
+    margin: -5px 0 0 0;
+    font-size: 14px;
+    color: var(--secondary-text);
+    font-weight: 400;
+}
+
+.search-section {
+    position: relative;
+    width: 400px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-text);
+}
+
+#search-input {
+    width: 100%;
+    padding: 10px 10px 10px 45px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--primary-text);
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.user-section, .close-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#player-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.user-icon, .close-icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.close-section {
+    margin-left: 20px;
+}
+
+/* Content Area */
+.content {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--card-border);
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tab-btn {
+    background-color: transparent;
+    color: var(--secondary-text);
+    border: none;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tab-btn:hover {
+    color: var(--primary-text);
+}
+
+.tab-btn.active {
+    background-color: var(--card-bg);
+    color: var(--primary-text);
+}
+
+.dashed-btn {
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    color: var(--secondary-text);
+    border: 2px dashed var(--card-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dashed-btn:hover {
+    border-color: var(--primary-text);
+    color: var(--primary-text);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--grid-gap);
+}
+
+.grid-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 50px;
+    color: var(--secondary-text);
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 20px;
+    color: var(--secondary-text);
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: rgba(255,255,255,0.2);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 15px;
+}
+
+.card-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.card-icon {
+    width: 20px;
+    text-align: center;
+}
+
+/* Form Groups and Buttons in Cards */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid var(--card-border);
+    color: var(--primary-text);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.card-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.card-action-btn {
+    background-color: var(--button-bg);
+    color: var(--primary-text);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-action-btn:hover {
+    background-color: #3e3e3e;
+}
+
+/* Specific button styles for leader actions */
+.start-btn {
+    background-color: #2e7d32;
+}
+.start-btn:hover { background-color: #388e3c; }
+
+.invite-btn {
+    background-color: #0277bd;
+}
+.invite-btn:hover { background-color: #0288d1; }
+
+.kick-btn {
+    background-color: #c62828;
+}
+.kick-btn:hover { background-color: #d32f2f; }
+
+
+/* Account Card */
+.account-card {
+    max-width: 500px;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    position: relative;
+    color: var(--secondary-text);
+}
+
+.modal-content h3 {
+    color: var(--primary-text);
+    margin-bottom: 20px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Scoreboard */
+#scoreboard-container {
+    position: fixed;
+    top: 2vh;
+    right: 2vw;
+    width: 250px;
+    pointer-events: none; /* Player can't interact with it while driving */
+    z-index: 2000;
+}
+
+.scoreboard-content {
+    background-color: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(44, 44, 44, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    color: var(--primary-text);
+}
+
+.laps-counter {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.sb-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sb-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.sb-row .name { font-weight: 600; }
+.sb-row .pos { width: 30px; text-align: center;}
+
+/* Highlighted Player Row */
+.sb-current-player-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(44, 44, 44, 0.5);
+}
+
+.sb-row.highlighted {
+    color: var(--highlight-color);
+    font-weight: 700;
+}
+
+.highlight-row {
+    background: #31d7f7; /* Your bright highlight color */
+    color: #000; /* Dark text for contrast */
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 5px;
+    margin-top: 10px;
+    box-shadow: 0 0 10px rgba(49, 215, 247, 0.5);
+}
+
+.sb-row.highlighted .pos { background-color: transparent; }
